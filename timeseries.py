@@ -30,9 +30,9 @@ OUTPUT_CSV = os.getenv("OUTPUT_CSV", "output.csv")
 
 # Default time range: last 24 hours (in UTC ms)
 _now = int(datetime.now(timezone.utc).timestamp() * 1000)
-TIME_FROM = int(os.getenv("TIME_FROM", str(_now - 86_400_000)))
+TIME_FROM = 1774585362
 TIME_TO = int(os.getenv("TIME_TO", str(_now)))
-
+print(TIME_TO)
 
 # ── 1. Login ──────────────────────────────────────────────────────────────────
 
