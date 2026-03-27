@@ -69,7 +69,7 @@ def fetch_data(token: str, device_id: str, time_range: dict) -> dict | list:
         "to": time_range["to"],
     }
 
-    response = requests.get(url, headers=headers, timeout=30, json=json_data)
+    response = requests.post(url, headers=headers, timeout=30, json=json_data)
     response.raise_for_status()
 
     print(f"  [✓] Data fetched (status {response.status_code}).")
