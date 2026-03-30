@@ -65,7 +65,7 @@ python get_all.py
 - Logs in and fetches data for each device in `devices_list.json`
 - Creates a `devices.json` file, containing all device ids
 
-### Step 2 — Fetch timeseries for all devices
+### Step 3 — Fetch timeseries for all devices
 ```bash
 python timeseries.py
 ```
@@ -75,13 +75,13 @@ python timeseries.py
 - Waits 3 seconds between requests
 - If interrupted, re-running picks up from remaining devices
 
-### Step 3 — Verify all devices made it into the CSV
+### Step 4 — Verify all devices made it into the CSV
 ```bash
 python compare.py
 ```
 Prints a report showing which device IDs are matched, missing, or unexpected in the CSV.
 
-### Step 4 — Split CSV into Excel chunks
+### Step 5 — Split CSV into Excel chunks
 ```bash
 python seperator.py
 ```
