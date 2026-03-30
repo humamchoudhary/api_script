@@ -1,16 +1,15 @@
 """
 Compare device list JSON against the output CSV.
-
 Checks which device IDs from the JSON exist in the CSV and which are missing.
-
 Environment variables (set in .env or your shell):
-    DATA_PATH   — path to devices JSON file (default: devices.json)
+    DATA_PATH   — path to devices JSON file (default: devices_list.json)
     OUTPUT_CSV  — path to the combined CSV file (default: output.csv)
 """
 
 import os
 import json
 import csv
+import datetime
 from pathlib import Path
 from dotenv import load_dotenv
 
@@ -49,19 +48,20 @@ def load_csv_ids(path: str) -> set[str]:
     return ids
 
 
-import datetime
+# ── Save missing devices as JSON ──────────────────────────────────────────────
 
 
-def save_missing(missing: set[str], output_path: str = "missing_devices.csv") -> None:
+def save_missing(missing: set[str], output_path: str = "missing_devices.json") -> None:
     if not missing:
         print("   (no missing devices to save)")
         return
-    with open(output_path, "w", newline="", encoding="utf-8") as f:
-        writer = csv.writer(f)
-        writer.writerow(["device_id", "reported_at"])
-        timestamp = datetime.datetime.now().isoformat()
-        for dev_id in sorted(missing):
-            writer.writerow([dev_id, timestamp])
+
+    # Same structure as devices_list.json: [{"id": "..."}, ...]
+    data = [{"id": dev_id} for dev_id in sorted(missing)]
+
+    with open(output_path, "w", encoding="utf-8") as f:
+        json.dump(data, f, indent=2)
+
     print(f"[✓] Missing IDs saved to: {output_path}")
 
 
@@ -72,7 +72,6 @@ def compare(json_ids: set[str], csv_ids: set[str]) -> None:
     matched = json_ids & csv_ids  # in both
     missing = json_ids - csv_ids  # in JSON but not in CSV
     extra = csv_ids - json_ids  # in CSV but not in JSON
-
     total = len(json_ids)
 
     print("\n" + "=" * 55)
@@ -113,7 +112,8 @@ def compare(json_ids: set[str], csv_ids: set[str]) -> None:
 if __name__ == "__main__":
     json_ids = load_device_ids(DATA_PATH)
     csv_ids = load_csv_ids(OUTPUT_CSV)
+
     compare(json_ids, csv_ids)
 
     missing = json_ids - csv_ids
-    save_missing(missing)  # ← add this
+    save_missing(missing)
