@@ -57,6 +57,14 @@ python demo_server.py
 ```
 Starts a mock API on `http://localhost:5000` with fake devices and timeseries data. Set `BASE_URL=http://localhost:5000` in `.env`.
 
+
+### Step 2 — Fetch all devices
+```bash
+python get_all.py
+```
+- Logs in and fetches data for each device in `devices_list.json`
+- Creates a `devices.json` file, containing all device ids
+
 ### Step 2 — Fetch timeseries for all devices
 ```bash
 python timeseries.py
